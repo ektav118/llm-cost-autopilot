@@ -1,7 +1,9 @@
-I built LLM Cost Autopilot to explore how much a model router can save once quality checks are included in the cost.
+I built LLM Cost Autopilot to measure how much a model router saves once quality checks are included.
 
-It scores each prompt for complexity and routes it to one of three Hugging Face model tiers. A background worker samples responses, checks them against a stronger model, and makes a corrected answer available when an inexpensive route falls short. Escalations feed back into weekly classifier retraining.
+It scores each prompt for complexity and routes it to one of three Hugging Face model tiers. A background worker checks sampled responses and makes a revised answer available when a lower-tier answer fails.
 
-In a 600-request simulation, the router modeled a 17.2% reduction in token costs against a premium-only policy, including verification. The dashboard shows where the savings came from and how much the quality checks cost. The figure uses simulated model responses and illustrative prices.
+The live benchmark completed 600 requests. Routing alone reduced estimated generation costs by 19.2%. At a 15% verification setting, reference and judge calls brought the full policy to 6.4% above the premium-only estimate.
 
-https://github.com/ektav118/llm-cost-autopilot
+The quality checks exposed a second trade-off. The 256-token limit frequently cut off complex answers. On an eight-prompt follow-up, increasing the limit to 768 raised the mean judge score from 3.75/5 to 4.88/5 and increased generation cost.
+
+https://github.com/ektav118/llm-cost-autopilot/tree/project/hugging-face-autopilot

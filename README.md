@@ -2,7 +2,7 @@
 
 Route each chat request to a Hugging Face model based on prompt complexity, sample answers for quality verification, and measure the cost of the entire routing policy against a premium-only baseline.
 
-The local demo processed **600 of 600 requests** and modeled **17.2% lower token cost**, including verification calls. These figures describe the simulated run with illustrative prices. See the [benchmark case study](reports/demo-case-study.md) for the workload and limitations.
+The live Hugging Face benchmark completed **600 of 600 requests**. Routing alone reduced estimated generation cost by **19.2%**, while the full policy with verification cost **6.4% more** than the estimated premium-only baseline. See the [live case study](reports/live-case-study.md) and the separate [simulation report](reports/demo-case-study.md).
 
 ## Architecture
 
