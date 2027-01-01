@@ -44,7 +44,7 @@ function render(run) {
   });
   elements("routes").replaceChildren(...items);
   elements("run-note").textContent = run.note;
-  elements("report-link").href = `https://github.com/ektav118/llm-cost-autopilot/blob/project/hugging-face-autopilot/reports/${run.report}`;
+  elements("report-link").href = `https://github.com/ektav118/llm-cost-autopilot/blob/main/reports/${run.report}`;
   elements("run-panel").hidden = false;
 }
 
