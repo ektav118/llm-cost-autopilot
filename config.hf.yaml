@@ -28,5 +28,7 @@ routing:
   complex: premium
 reference: premium
 judge: premium
-verification_rate: 0.15
+verification_rate: 0.05
 confidence_floor: 0.50
+output_limits:
+  complex: 768

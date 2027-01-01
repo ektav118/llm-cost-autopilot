@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore live benchmark results for a three-tier Hugging Face model router.">
+  <title>LLM Cost Autopilot | Benchmark dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="./" aria-label="LLM Cost Autopilot home"><span class="mark" aria-hidden="true">↳</span> Autopilot</a>
+      <a class="source" href="https://github.com/ektav118/llm-cost-autopilot/tree/project/hugging-face-autopilot">View source <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow"><span class="dot"></span> Live Hugging Face benchmark</p>
+      <h1 id="title">LLM Cost<br>Autopilot<span>.</span></h1>
+      <p class="lede">A model router that sends simple prompts to cheaper models and reserves premium capacity for harder work. See how the policy changes cost and answer quality.</p>
+      <a class="button" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Benchmark dashboard</p><h2 id="results-title">Cost and quality</h2></div>
+        <div class="switch" role="group" aria-label="Benchmark run">
+          <button type="button" data-run="initial" aria-pressed="true">Original policy</button>
+          <button type="button" data-run="tuned" aria-pressed="false" hidden>Tuned policy</button>
+        </div>
+      </div>
+      <p id="load-error" class="run-note" role="status" hidden>Benchmark data could not be loaded. The full results are available in the repository.</p>
+      <noscript><p class="run-note">Enable JavaScript to explore the benchmark dashboard.</p></noscript>
+      <div id="run-panel" aria-live="polite" hidden>
+        <div class="metric-grid">
+          <div class="metric"><span>Total cost vs. premium</span><strong id="cost-delta"></strong><small>Includes reference and judge calls</small></div>
+          <div class="metric"><span>Completed requests</span><strong id="requests"></strong><small id="latency"></small></div>
+          <div class="metric"><span>First-answer pass rate</span><strong id="quality"></strong><small id="quality-detail"></small></div>
+        </div>
+        <div class="chart-grid">
+          <section class="panel" aria-labelledby="cost-heading">
+            <h3 id="cost-heading">Estimated inference cost</h3>
+            <p class="muted">USD at the configured provider rates</p>
+            <div class="bar-label"><span>Routed generation</span><strong id="generation-cost"></strong></div>
+            <div class="bar-track" aria-hidden="true"><span id="generation-bar" class="bar teal"></span></div>
+            <div class="bar-label"><span>Generation and verification</span><strong id="total-cost"></strong></div>
+            <div class="bar-track" aria-hidden="true"><span id="total-generation-bar" class="bar teal"></span><span id="verification-bar" class="bar amber"></span></div>
+            <div class="bar-label"><span>Premium-only estimate</span><strong id="premium-cost"></strong></div>
+            <div class="bar-track" aria-hidden="true"><span id="premium-bar" class="bar lavender"></span></div>
+          </section>
+          <section class="panel" aria-labelledby="routing-heading">
+            <h3 id="routing-heading">Requests by model</h3>
+            <p class="muted">Three routes, selected by prompt complexity</p>
+            <ul id="routes" class="route-list"></ul>
+          </section>
+        </div>
+        <p id="run-note" class="run-note"></p>
+        <a id="report-link" class="text-link" href="https://github.com/ektav118/llm-cost-autopilot/tree/project/hugging-face-autopilot/reports">Read the benchmark report <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="workflow" aria-labelledby="workflow-title">
+      <p class="eyebrow">How it works</p>
+      <h2 id="workflow-title">From prompt to verified answer</h2>
+      <ol class="steps">
+        <li><h3>Classify</h3><p>A scikit-learn classifier predicts whether the prompt is simple, moderate, or complex.</p></li>
+        <li><h3>Route</h3><p>FastAPI sends the request to its configured Hugging Face model and records usage.</p></li>
+        <li><h3>Verify</h3><p>A worker checks sampled answers and makes a premium response available when a lower-tier answer fails.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="container footer">
+    <span>LLM Cost Autopilot</span>
+    <span>Benchmark snapshots. This site makes no inference calls.</span>
+  </footer>
+</body>
+</html>

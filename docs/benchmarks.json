@@ -1,0 +1,15 @@
+{
+  "initial": {
+    "generation": 0.03463052,
+    "verification": 0.01096093,
+    "premium": 0.04285718,
+    "successful": 600,
+    "attempted": 600,
+    "p95Seconds": 7.189,
+    "graded": 95,
+    "passed": 57,
+    "routes": {"small": 200, "medium": 186, "premium": 214},
+    "note": "Original policy with a 15% verification setting and a 256-token answer cap. The premium-only baseline uses measured premium reference tokens where available and prices routed token counts at premium rates elsewhere.",
+    "report": "live-case-study.md"
+  }
+}
