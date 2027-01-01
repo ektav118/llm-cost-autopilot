@@ -53,8 +53,8 @@ curl -s http://localhost:8000/v1/completions \
 ## Use Hugging Face
 
 1. Provide an Inference Providers token through the local environment or a gitignored `.env` file for Compose. A token saved through the Hugging Face CLI is also usable by the Python client when running locally.
-2. Set `AUTOPILOT_MODE=live`. The reasoning, verification, and judge calls all use the selected model registry.
-3. Validate the models against your account and set the per-million-token input and output rates in [config.yaml](config.yaml). The shipped aliases and prices are starting values. You can replace the `:cheapest` policy with a specific provider suffix to make rates consistent throughout a benchmark.
+2. Set `AUTOPILOT_MODE=live` and use the [hosted model registry](config.hf.yaml). Set `AUTOPILOT_CONFIG=config.hf.yaml` for Python or `AUTOPILOT_CONFIG_FILE=config.hf.yaml` for Compose.
+3. Validate the three DeepInfra routes against your account. The hosted registry uses published input and output rates from a catalog snapshot, with a fixed provider for consistent pricing. Recheck rates and availability before running a new benchmark. [Hugging Face model catalog](https://router.huggingface.co/v1/models)
 4. Run the 10-prompt baseline before collecting a full workload. For a hosted run, confirm any available credits or spending limit first. [Hugging Face routing](https://huggingface.co/docs/inference-providers/index) · [Hugging Face pricing](https://huggingface.co/docs/inference-providers/en/pricing)
 
 Copy `.env.example` to `.env` for Compose. When running directly with Python, export the settings in each service terminal. For real local inference, run Ollama, pull the three model IDs in [config.ollama.yaml](config.ollama.yaml), and export `AUTOPILOT_CONFIG=config.ollama.yaml` and `AUTOPILOT_MODE=live`. For Compose, set `AUTOPILOT_CONFIG_FILE=config.ollama.yaml` and start Ollama where the containers can reach it. The Ollama configuration sets hosted API rates to zero.
