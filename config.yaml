@@ -1,0 +1,31 @@
+# Illustrative USD per million tokens. Set provider-specific rates before reporting.
+models:
+  small:
+    provider: hf
+    model_id: Qwen/Qwen3-8B:cheapest
+    input_rate: 0.05
+    output_rate: 0.10
+    average_latency_ms: 650
+    quality: low
+  medium:
+    provider: hf
+    model_id: Qwen/Qwen3-32B:cheapest
+    input_rate: 0.15
+    output_rate: 0.40
+    average_latency_ms: 1200
+    quality: medium
+  premium:
+    provider: hf
+    model_id: Qwen/Qwen3-235B-A22B-Instruct-2507:cheapest
+    input_rate: 0.30
+    output_rate: 1.20
+    average_latency_ms: 2400
+    quality: high
+routing:
+  simple: small
+  moderate: medium
+  complex: premium
+reference: premium
+judge: premium
+verification_rate: 0.15
+confidence_floor: 0.50

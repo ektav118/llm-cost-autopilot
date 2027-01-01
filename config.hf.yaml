@@ -1,0 +1,32 @@
+# Hugging Face public model catalog snapshot, 2027-01-01.
+# USD per million tokens. Latencies are planning estimates until measured.
+models:
+  small:
+    provider: hf
+    model_id: meta-llama/Llama-3.1-8B-Instruct:deepinfra
+    input_rate: 0.02
+    output_rate: 0.04
+    average_latency_ms: 1200
+    quality: low
+  medium:
+    provider: hf
+    model_id: google/gemma-3-27b-it:deepinfra
+    input_rate: 0.08
+    output_rate: 0.16
+    average_latency_ms: 1600
+    quality: medium
+  premium:
+    provider: hf
+    model_id: Qwen/Qwen3-235B-A22B-Instruct-2507:deepinfra
+    input_rate: 0.09
+    output_rate: 0.55
+    average_latency_ms: 2400
+    quality: high
+routing:
+  simple: small
+  moderate: medium
+  complex: premium
+reference: premium
+judge: premium
+verification_rate: 0.15
+confidence_floor: 0.50

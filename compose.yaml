@@ -1,0 +1,41 @@
+x-autopilot: &autopilot
+  build: .
+  environment:
+    AUTOPILOT_MODE: ${AUTOPILOT_MODE:-demo}
+    HF_TOKEN: ${HF_TOKEN:-}
+    AUTOPILOT_ADMIN_KEY: ${AUTOPILOT_ADMIN_KEY:-}
+    AUTOPILOT_DB: /state/autopilot.sqlite3
+    OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+  volumes:
+    - state:/state
+    - ./${AUTOPILOT_CONFIG_FILE:-config.yaml}:/app/config.yaml:ro
+
+services:
+  api:
+    <<: *autopilot
+    command: uvicorn autopilot.api:app --host 0.0.0.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  worker:
+    <<: *autopilot
+    command: python -m autopilot.worker
+    depends_on:
+      api:
+        condition: service_healthy
+  dashboard:
+    build: .
+    command: streamlit run dashboard.py --server.address=0.0.0.0 --server.headless=true
+    environment:
+      AUTOPILOT_API: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  state:

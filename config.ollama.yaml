@@ -1,0 +1,31 @@
+# Local models have zero hosted API cost. Set rates for a modeled cost comparison.
+models:
+  small:
+    provider: ollama
+    model_id: qwen2.5:0.5b
+    input_rate: 0
+    output_rate: 0
+    average_latency_ms: 300
+    quality: low
+  medium:
+    provider: ollama
+    model_id: qwen2.5:3b
+    input_rate: 0
+    output_rate: 0
+    average_latency_ms: 700
+    quality: medium
+  premium:
+    provider: ollama
+    model_id: qwen2.5:7b
+    input_rate: 0
+    output_rate: 0
+    average_latency_ms: 1200
+    quality: high
+routing:
+  simple: small
+  moderate: medium
+  complex: premium
+reference: premium
+judge: premium
+verification_rate: 0.15
+confidence_floor: 0.50
