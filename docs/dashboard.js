@@ -50,7 +50,7 @@ function render(run) {
 
 async function start() {
   try {
-    const result = await fetch("benchmarks.json");
+    const result = await fetch("benchmarks.json", { cache: "no-cache" });
     if (!result.ok) throw new Error("Benchmark unavailable");
     const dataset = await result.json();
     for (const button of buttons) {

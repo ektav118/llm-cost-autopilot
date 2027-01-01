@@ -8,8 +8,29 @@
     "p95Seconds": 7.189,
     "graded": 95,
     "passed": 57,
-    "routes": {"small": 200, "medium": 186, "premium": 214},
+    "routes": {
+      "small": 200,
+      "medium": 186,
+      "premium": 214
+    },
     "note": "Original policy with a 15% verification setting and a 256-token answer cap. The premium-only baseline uses measured premium reference tokens where available and prices routed token counts at premium rates elsewhere.",
     "report": "live-case-study.md"
+  },
+  "tuned": {
+    "generation": 0.08801891,
+    "verification": 0.00313527,
+    "premium": 0.0966787,
+    "successful": 600,
+    "attempted": 600,
+    "p95Seconds": 17.061,
+    "graded": 22,
+    "passed": 18,
+    "routes": {
+      "medium": 186,
+      "premium": 214,
+      "small": 200
+    },
+    "note": "Tuned policy with a 5% verification setting and a 768-token cap for complex answers. Only 22 answers were graded, so the pass rate is based on a smaller, different sample. The premium-only estimate reflects the output limits of this run.",
+    "report": "tuned-case-study.md"
   }
 }
