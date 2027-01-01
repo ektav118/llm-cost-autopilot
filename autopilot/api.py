@@ -28,7 +28,7 @@ class Message(BaseModel):
 
 class Completion(BaseModel):
     messages: list[Message] = Field(min_length=1, max_length=40)
-    max_tokens: int = Field(default=256, ge=1, le=2048)
+    max_tokens: int | None = Field(default=None, ge=1, le=2048)
     task: Literal["general", "classification", "extraction", "summarization"] = "general"
     expected_fields: list[str] = Field(default_factory=list, max_length=30)
 
@@ -124,13 +124,15 @@ async def complete(request: Completion):
     alias = current.routing[tier]
     model = current.models[alias]
     request_id = uuid4().hex
+    max_tokens = request.max_tokens or current.output_limits.get(tier, 256)
     try:
-        result = await send_request(messages, model, request.max_tokens)
+        result = await send_request(messages, model, max_tokens)
     except Exception as exc:
         logger.warning(json.dumps({"event": "provider_error", "model": alias, "type": type(exc).__name__}))
         raise HTTPException(502, "Model provider failed. Check access, model availability, and quota.") from exc
     sampled = random.random() < current.verification_rate
-    job = {"request": request.model_dump(), "policy": current.model_dump()} if sampled else None
+    job = {"request": {**request.model_dump(), "max_tokens": max_tokens},
+           "policy": current.model_dump()} if sampled else None
     baseline = current.models[current.reference].cost(result.input_tokens, result.output_tokens)
     prompt_hash = hashlib.sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest()
     initial = result.as_dict()
@@ -153,5 +155,5 @@ async def complete(request: Completion):
                     "reason": "low_classifier_confidence" if tier != predicted else "configured_tier_mapping",
                     "verification": "queued" if sampled else "skipped",
                     "estimated_cost_usd": result.estimated_cost_usd, "latency_ms": result.latency_ms,
-                    "estimated_tokens": result.estimated_tokens, "mode": mode()},
+                    "estimated_tokens": result.estimated_tokens, "max_tokens": max_tokens, "mode": mode()},
     }

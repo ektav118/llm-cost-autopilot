@@ -1,8 +1,10 @@
 # LLM Cost Autopilot
 
+[Open the public benchmark dashboard](https://ektav118.github.io/llm-cost-autopilot/)
+
 Route each chat request to a Hugging Face model based on prompt complexity, sample answers for quality verification, and measure the cost of the entire routing policy against a premium-only baseline.
 
-The local demo processed **600 of 600 requests** and modeled **17.2% lower token cost**, including verification calls. These figures describe the simulated run with illustrative prices. See the [benchmark case study](reports/demo-case-study.md) for the workload and limitations.
+The tuned Hugging Face benchmark completed **600 of 600 requests** at **5.7% lower estimated cost** than its premium-only baseline, including verification. The policy reduced the verification sample and gave complex prompts more room to answer. See the [tuned benchmark](reports/tuned-case-study.md), [original live benchmark](reports/live-case-study.md), and [simulation report](reports/demo-case-study.md).
 
 ## Architecture
 
@@ -74,7 +76,7 @@ Set `AUTOPILOT_ADMIN_KEY` to enable configuration updates and pass it as `X-Admi
 
 The classifier uses word and structure features, including prompt length, constraint words, context markers, and output format. Low-confidence requests go to the complex tier. The dataset includes 288 examples generated from 24 manually labeled task families and 12 contexts. Three entire task families are held out. The worker records escalation features as suggested complex-tier labels, reevaluates weekly, and promotes a refit when held-out accuracy stays at or above the seed model's score.
 
-The worker samples requests at the rate in the YAML policy. Set `verification_rate: 1.0` to verify every request. Its SQLite queue supports leases and crash recovery. A failed lower-tier answer uses the already-generated reference as the revised result, avoiding a duplicate premium call. Completed jobs remove the queued messages and the stored initial answer. Corrected answers and the audit log are retained locally. Serve the API and dashboard in a private environment since request and stats endpoints are intended for local use.
+The worker samples requests at the rate in the YAML policy. Set `verification_rate: 1.0` to verify every request. The hosted policy samples 5% and gives complex requests a 768-token default through `output_limits`. A client-supplied `max_tokens` takes precedence, and verification uses the same effective cap as the initial answer. Its SQLite queue supports leases and crash recovery. A failed lower-tier answer uses the already-generated reference as the revised result, avoiding a duplicate premium call. Completed jobs remove the queued messages and the stored initial answer. Corrected answers and the audit log are retained locally. Serve the API and dashboard in a private environment since request and stats endpoints are intended for local use.
 
 ## Benchmark and tests
 
